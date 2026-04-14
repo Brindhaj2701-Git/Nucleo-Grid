@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NucleoGrid — Smart Nuclear Power Plant Monitoring & Cybersecurity</title>
+  <meta name="description"
+    content="AI-powered nuclear power plant monitoring dashboard with real-time reactor data, predictive maintenance, and multi-layer cybersecurity protection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-particles" id="login-particles"></div>
+    <div class="login-container">
+      <div class="login-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle cx="40" cy="40" r="35" fill="none" stroke="#00ff88" stroke-width="2" opacity="0.3" />
+            <circle cx="40" cy="40" r="25" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.5" />
+            <circle cx="40" cy="40" r="8" fill="#00ff88" opacity="0.8" />
+            <ellipse cx="40" cy="40" rx="35" ry="12" fill="none" stroke="#00d4ff" stroke-width="1"
+              class="orbit orbit-1" />
+            <ellipse cx="40" cy="40" rx="12" ry="35" fill="none" stroke="#00d4ff" stroke-width="1"
+              class="orbit orbit-2" />
+            <ellipse cx="40" cy="40" rx="30" ry="20" fill="none" stroke="#00d4ff" stroke-width="0.8"
+              transform="rotate(45 40 40)" class="orbit orbit-3" />
+          </svg>
+        </div>
+        <h1 class="login-title">NUCLEOGRID</h1>
+        <p class="login-subtitle">Smart Nuclear Power Plant Monitoring & Cybersecurity System</p>
+      </div>
+      <form id="login-form" class="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="username">OPERATOR ID</label>
+          <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">ACCESS CODE</label>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+        <div class="form-group">
+          <label for="role-select">CLEARANCE LEVEL</label>
+          <select id="role-select">
+            <option value="admin">Administrator</option>
+            <option value="operator">Operator</option>
+          </select>
+        </div>
+        <button type="submit" id="login-btn" class="login-btn">
+          <span class="btn-text">AUTHENTICATE</span>
+          <span class="btn-glow"></span>
+        </button>
+        <div id="login-error" class="login-error"></div>
+        <div id="login-attempts" class="login-attempts"></div>
+      </form>
+      <div class="login-footer">
+        <span class="security-badge">🔒 AES-256 ENCRYPTED</span>
+        <span class="security-badge">🛡️ MULTI-LAYER AUTH</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN APPLICATION ═══════════════ -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <circle cx="20" cy="20" r="16" fill="none" stroke="#00ff88" stroke-width="1.5" />
+            <circle cx="20" cy="20" r="5" fill="#00ff88" />
+            <ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#00d4ff" stroke-width="0.8"
+              class="orbit orbit-1" />
+            <ellipse cx="20" cy="20" rx="6" ry="16" fill="none" stroke="#00d4ff" stroke-width="0.8"
+              class="orbit orbit-2" />
+          </svg>
+          <span class="sidebar-title">NUCLEOGRID</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <span class="nav-icon">⚛️</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="cybersecurity" id="nav-cybersecurity">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">Cybersecurity</span>
+        </a>
+        <a href="#" class="nav-item" data-page="ai-analytics" id="nav-ai-analytics">
+          <span class="nav-icon">🧠</span>
+          <span class="nav-label">AI Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-page="logs" id="nav-logs">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">System Logs</span>
+        </a>
+        <a href="#" class="nav-item" data-page="about" id="nav-about">
+          <span class="nav-icon">ℹ️</span>
+          <span class="nav-label">About Project</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-widget">
+          <div class="status-dot" id="sidebar-status-dot"></div>
+          <span id="sidebar-status-text">System Online</span>
+        </div>
+        <div class="user-info">
+          <span id="user-role-badge" class="role-badge">ADMIN</span>
+          <span id="user-name-display" class="user-name">admin</span>
+        </div>
+        <button id="logout-btn" class="logout-btn">⏻ LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- EMERGENCY BANNER -->
+      <div id="emergency-banner" class="emergency-banner hidden">
+        <span class="emergency-icon">⚠️</span>
+        <span class="emergency-text">CRITICAL CONDITION DETECTED — IMMEDIATE ACTION REQUIRED</span>
+        <span class="emergency-icon">⚠️</span>
+      </div>
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="page-title" class="page-title">Reactor Dashboard</h2>
+          <span class="live-indicator"><span class="live-dot"></span> LIVE</span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-stat">
+            <span class="stat-label">AI RISK</span>
+            <span id="topbar-risk" class="stat-value risk-low">12%</span>
+          </div>
+          <div class="topbar-stat">
+            <span class="stat-label">HEALTH</span>
+            <span id="topbar-health" class="stat-value health-good">98%</span>
+          </div>
+          <div class="topbar-stat">
+            <span class="stat-label">REACTOR</span>
+            <span id="topbar-reactor-status" class="stat-value status-stable">STABLE</span>
+          </div>
+          <div class="topbar-datetime">
+            <span id="topbar-date" class="topbar-date"></span>
+            <span id="topbar-time" class="topbar-time"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══════════ PAGE: DASHBOARD ═══════════ -->
+      <section id="page-dashboard" class="page active">
+
+        <!-- ROW 1: Reactor Core -->
+        <div class="section-header">
+          <h3>⚛️ Reactor Core Monitoring</h3>
+          <span class="section-badge" id="reactor-status-badge">STABLE</span>
+        </div>
+        <div class="card-grid grid-4">
+          <div class="card gauge-card">
+            <div class="card-header">Core Temperature</div>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10" />
+                <circle id="gauge-temp" cx="80" cy="80" r="70" fill="none" stroke="#00ff88" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 80 80)" class="gauge-arc" />
+              </svg>
+              <div class="gauge-value">
+                <span id="temp-value" class="gauge-number">312</span>
+                <span class="gauge-unit">°C</span>
+              </div>
+            </div>
+            <div class="gauge-range">
+              <span>200°C</span><span>800°C</span>
+            </div>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="card-header">Pressure Level</div>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10" />
+                <circle id="gauge-pressure" cx="80" cy="80" r="70" fill="none" stroke="#00d4ff" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 80 80)" class="gauge-arc" />
+              </svg>
+              <div class="gauge-value">
+                <span id="pressure-value" class="gauge-number">155</span>
+                <span class="gauge-unit">Bar</span>
+              </div>
+            </div>
+            <div class="gauge-range">
+              <span>50 Bar</span><span>250 Bar</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Control Rod Position</div>
+            <div class="rod-container">
+              <div class="rod-track">
+                <div id="rod-fill" class="rod-fill" style="height:65%"></div>
+              </div>
+              <div class="rod-labels">
+                <span>100%</span>
+                <span id="rod-value" class="rod-value">65%</span>
+                <span>0%</span>
+              </div>
+            </div>
+            <p class="rod-desc">Insertion Depth</p>
+          </div>
+
+          <div class="card status-card">
+            <div class="card-header">Reactor Status</div>
+            <div id="reactor-status-display" class="reactor-status status-stable-bg">
+              <div class="status-icon-large">⚛️</div>
+              <span class="status-text-large" id="reactor-status-text">STABLE</span>
+              <span class="status-sub" id="reactor-status-sub">All parameters nominal</span>
+            </div>
+            <div class="power-output">
+              <span>Power Output</span>
+              <span id="power-output-value" class="power-val">1000 MW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Cooling + Radiation -->
+        <div class="card-grid grid-2" style="margin-top:1.5rem;">
+          <!-- Cooling System -->
+          <div class="card">
+            <div class="card-header">
+              💧 Cooling System
+              <span id="pump-status-badge" class="badge badge-green">PUMP ACTIVE</span>
+            </div>
+            <div class="cooling-grid">
+              <div class="metric-block">
+                <span class="metric-label">Coolant Temperature</span>
+                <span class="metric-value" id="coolant-temp">45°C</span>
+                <div class="metric-bar">
+                  <div id="coolant-temp-bar" class="metric-bar-fill bar-blue" style="width:30%"></div>
+                </div>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Water Flow Rate</span>
+                <span class="metric-value" id="flow-rate">18,500 L/min</span>
+                <div class="metric-bar">
+                  <div id="flow-rate-bar" class="metric-bar-fill bar-cyan" style="width:74%"></div>
+                </div>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Primary Loop Pressure</span>
+                <span class="metric-value" id="loop-pressure">157 Bar</span>
+                <div class="metric-bar">
+                  <div id="loop-pressure-bar" class="metric-bar-fill bar-green" style="width:62%"></div>
+                </div>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Steam Generator Temp</span>
+                <span class="metric-value" id="steam-temp">280°C</span>
+                <div class="metric-bar">
+                  <div id="steam-temp-bar" class="metric-bar-fill bar-orange" style="width:56%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Radiation -->
+          <div class="card">
+            <div class="card-header">
+              ☢️ Radiation Monitoring
+              <span id="rad-status-badge" class="badge badge-green">SAFE</span>
+            </div>
+            <div class="radiation-main">
+              <div class="rad-level-display">
+                <span class="rad-level-number" id="rad-level">0.08</span>
+                <span class="rad-level-unit">mSv/h</span>
+              </div>
+            </div>
+            <div class="zone-grid">
+              <div class="zone-item" id="zone-a">
+                <span class="zone-name">Zone A — Reactor Hall</span>
+                <span class="zone-status zone-safe">SAFE</span>
+              </div>
+              <div class="zone-item" id="zone-b">
+                <span class="zone-name">Zone B — Turbine Hall</span>
+                <span class="zone-status zone-safe">SAFE</span>
+              </div>
+              <div class="zone-item" id="zone-c">
+                <span class="zone-name">Zone C — Cooling Tower</span>
+                <span class="zone-status zone-safe">SAFE</span>
+              </div>
+              <div class="zone-item" id="zone-d">
+                <span class="zone-name">Zone D — Storage Area</span>
+                <span class="zone-status zone-safe">SAFE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Charts -->
+        <div class="card-grid grid-2" style="margin-top:1.5rem;">
+          <div class="card chart-card">
+            <div class="card-header">📈 Temperature History (Last 60s)</div>
+            <canvas id="chart-temp-history"></canvas>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">📊 Radiation by Zone</div>
+            <canvas id="chart-radiation-zones"></canvas>
+          </div>
+        </div>
+
+        <!-- ROW 4: SCRAM -->
+        <div class="scram-section">
+          <button id="scram-btn" class="scram-btn">
+            <span class="scram-icon">⚠️</span>
+            <span class="scram-label">EMERGENCY SCRAM</span>
+            <span class="scram-sub">Initiate Emergency Shutdown</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══════════ PAGE: CYBERSECURITY ═══════════ -->
+      <section id="page-cybersecurity" class="page">
+        <div class="section-header">
+          <h3>🛡️ Cybersecurity Protection Module</h3>
+          <span class="section-badge" id="firewall-badge">FIREWALL ACTIVE</span>
+        </div>
+
+        <div class="card-grid grid-3">
+          <div class="card">
+            <div class="card-header">Firewall Status</div>
+            <div id="firewall-status-display" class="cyber-status-block status-secure">
+              <div class="cyber-status-icon">🔥</div>
+              <span class="cyber-status-label" id="firewall-status-text">ACTIVE</span>
+              <span class="cyber-status-desc">All ports secured</span>
+            </div>
+            <div class="cyber-stats">
+              <div class="cyber-stat-item"><span>Blocked Requests</span><span id="blocked-count">1,247</span></div>
+              <div class="cyber-stat-item"><span>Active Rules</span><span id="firewall-rules">342</span></div>
+              <div class="cyber-stat-item"><span>Last Scan</span><span id="last-scan">2s ago</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">SCADA Protection</div>
+            <div id="scada-status-display" class="cyber-status-block status-secure">
+              <div class="cyber-status-icon">🏭</div>
+              <span class="cyber-status-label" id="scada-status-text">SECURED</span>
+              <span class="cyber-status-desc">No anomalies detected</span>
+            </div>
+            <div class="cyber-stats">
+              <div class="cyber-stat-item"><span>Protocol Checks</span><span id="protocol-checks">OK</span></div>
+              <div class="cyber-stat-item"><span>Modbus Traffic</span><span id="modbus-traffic">Normal</span></div>
+              <div class="cyber-stat-item"><span>PLC Status</span><span id="plc-status">Connected</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Network Monitor</div>
+            <div id="network-status-display" class="cyber-status-block status-secure">
+              <div class="cyber-status-icon">🌐</div>
+              <span class="cyber-status-label" id="network-status-text">NORMAL</span>
+              <span class="cyber-status-desc">Traffic within baseline</span>
+            </div>
+            <div class="cyber-stats">
+              <div class="cyber-stat-item"><span>Connections</span><span id="active-connections">24</span></div>
+              <div class="cyber-stat-item"><span>Bandwidth</span><span id="bandwidth">42 MB/s</span></div>
+              <div class="cyber-stat-item"><span>Latency</span><span id="net-latency">3ms</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intrusion Log -->
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-header">
+            📜 Intrusion Detection Log
+            <button id="simulate-attack-btn" class="btn-danger btn-sm">⚡ Simulate Attack</button>
+          </div>
+          <div class="log-table-container">
+            <table class="log-table" id="intrusion-log-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Source IP</th>
+                  <th>Type</th>
+                  <th>Target</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="intrusion-log-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ PAGE: AI ANALYTICS ═══════════ -->
+      <section id="page-ai-analytics" class="page">
+        <div class="section-header">
+          <h3>🧠 AI Predictive Analytics</h3>
+          <span class="section-badge badge-ai">AI ENGINE ACTIVE</span>
+        </div>
+
+        <div class="card-grid grid-3">
+          <div class="card gauge-card">
+            <div class="card-header">AI Risk Score</div>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10" />
+                <circle id="gauge-risk" cx="80" cy="80" r="70" fill="none" stroke="#00ff88" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 80 80)" class="gauge-arc" />
+              </svg>
+              <div class="gauge-value">
+                <span id="risk-score-value" class="gauge-number">12</span>
+                <span class="gauge-unit">%</span>
+              </div>
+            </div>
+            <p class="gauge-desc" id="risk-desc">Low Risk — System Nominal</p>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="card-header">System Stability</div>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10" />
+                <circle id="gauge-stability" cx="80" cy="80" r="70" fill="none" stroke="#00d4ff" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 80 80)" class="gauge-arc" />
+              </svg>
+              <div class="gauge-value">
+                <span id="stability-value" class="gauge-number">96</span>
+                <span class="gauge-unit">%</span>
+              </div>
+            </div>
+            <p class="gauge-desc">Operational Stability Index</p>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="card-header">System Health</div>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10" />
+                <circle id="gauge-health" cx="80" cy="80" r="70" fill="none" stroke="#a855f7" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 80 80)" class="gauge-arc" />
+              </svg>
+              <div class="gauge-value">
+                <span id="health-value" class="gauge-number">98</span>
+                <span class="gauge-unit">%</span>
+              </div>
+            </div>
+            <p class="gauge-desc">Overall Equipment Health</p>
+          </div>
+        </div>
+
+        <!-- AI Predictions -->
+        <div class="card-grid grid-2" style="margin-top:1.5rem;">
+          <div class="card">
+            <div class="card-header">🔮 Predictive Maintenance Alerts</div>
+            <div id="ai-predictions" class="predictions-list">
+              <div class="prediction-item prediction-ok">
+                <span class="prediction-icon">✅</span>
+                <div class="prediction-content">
+                  <span class="prediction-title">Cooling Pump #1</span>
+                  <span class="prediction-desc">Operating within normal parameters</span>
+                </div>
+                <span class="prediction-eta">No Action</span>
+              </div>
+              <div class="prediction-item prediction-ok">
+                <span class="prediction-icon">✅</span>
+                <div class="prediction-content">
+                  <span class="prediction-title">Steam Turbine</span>
+                  <span class="prediction-desc">Vibration levels nominal</span>
+                </div>
+                <span class="prediction-eta">No Action</span>
+              </div>
+              <div class="prediction-item prediction-ok">
+                <span class="prediction-icon">✅</span>
+                <div class="prediction-content">
+                  <span class="prediction-title">Control Rod Assembly</span>
+                  <span class="prediction-desc">Mechanical integrity verified</span>
+                </div>
+                <span class="prediction-eta">No Action</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">📊 Anomaly Detection</div>
+            <canvas id="chart-anomaly"></canvas>
+            <div class="anomaly-summary">
+              <span>Anomalies Detected (24h): </span>
+              <span id="anomaly-count" class="anomaly-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Twin -->
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-header">🏗️ Digital Twin — Reactor Simulation Model</div>
+          <div class="digital-twin-container">
+            <div class="twin-visual">
+              <div class="twin-layer" id="twin-core">
+                <div class="twin-label">Reactor Core</div>
+                <div class="twin-ring ring-1"></div>
+                <div class="twin-ring ring-2"></div>
+                <div class="twin-ring ring-3"></div>
+                <div class="twin-center" id="twin-center-dot"></div>
+              </div>
+            </div>
+            <div class="twin-data">
+              <h4>Real-Time Digital Twin Status</h4>
+              <p>The digital twin model mirrors the physical reactor in real-time, enabling predictive analysis and
+                failure scenario simulation without risking actual equipment.</p>
+              <div class="twin-metrics">
+                <div class="twin-metric"><span>Model Sync</span><span id="twin-sync" class="val-green">99.7%</span>
+                </div>
+                <div class="twin-metric"><span>Prediction Accuracy</span><span id="twin-accuracy"
+                    class="val-green">97.2%</span></div>
+                <div class="twin-metric"><span>Simulation Latency</span><span id="twin-latency"
+                    class="val-green">12ms</span></div>
+                <div class="twin-metric"><span>Cloud Backend</span><span id="twin-cloud"
+                    class="val-green">Connected</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ PAGE: SYSTEM LOGS ═══════════ -->
+      <section id="page-logs" class="page">
+        <div class="section-header">
+          <h3>📋 System Event Logs</h3>
+          <div class="log-controls">
+            <select id="log-filter" class="log-filter-select">
+              <option value="all">All Events</option>
+              <option value="info">Info</option>
+              <option value="warning">Warning</option>
+              <option value="critical">Critical</option>
+              <option value="security">Security</option>
+            </select>
+            <button id="clear-logs-btn" class="btn-secondary btn-sm">Clear Logs</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="log-table-container" style="max-height:60vh;">
+            <table class="log-table" id="system-log-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Level</th>
+                  <th>Module</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="system-log-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ PAGE: ABOUT ═══════════ -->
+      <section id="page-about" class="page">
+        <div class="section-header">
+          <h3>ℹ️ About NucleoGrid</h3>
+        </div>
+
+        <div class="card about-card">
+          <h2 class="about-title">Smart Nuclear Power Plant Monitoring & Cybersecurity System</h2>
+          <p class="about-desc">NucleoGrid is an AI-powered monitoring and cybersecurity prototype designed to
+            demonstrate how modern technology can enhance nuclear power plant safety, efficiency, and security. This
+            system integrates real-time telemetry, predictive maintenance, anomaly detection, and cyber-threat
+            protection into a unified control interface.</p>
+
+          <div class="about-section">
+            <h3>🌍 Real-World Inspiration</h3>
+            <div class="card-grid grid-2">
+              <div class="about-plant-card">
+                <h4>Kudankulam Nuclear Power Plant</h4>
+                <p class="plant-location">📍 Tamil Nadu, India</p>
+                <p>India's largest nuclear power plant with VVER-1000 pressurized water reactors, generating 2,000 MW.
+                  Our system models the multi-layered safety approach used at KKNPP, including emergency core cooling
+                  systems (ECCS) and passive heat removal.</p>
+              </div>
+              <div class="about-plant-card">
+                <h4>Tarapur Atomic Power Station</h4>
+                <p class="plant-location">📍 Maharashtra, India</p>
+                <p>India's first commercial nuclear power station, operational since 1969 with boiling water reactors.
+                  NucleoGrid incorporates lessons from Tarapur's decades of safe operation and modernized monitoring
+                  infrastructure.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h3>🛡️ Learning from Fukushima</h3>
+            <p>The 2011 Fukushima Daiichi disaster highlighted critical gaps in nuclear safety monitoring. NucleoGrid
+              addresses these through:</p>
+            <ul class="about-list">
+              <li><strong>AI Prediction:</strong> Anomaly detection algorithms identify early warning signs of equipment
+                degradation before failure cascades occur — catching issues like the hydrogen buildup that caused
+                explosions at Fukushima.</li>
+              <li><strong>Multi-Layer Security:</strong> SCADA intrusion detection prevents Stuxnet-style cyber attacks
+                that could manipulate control systems, adding a defense layer that didn't exist at Fukushima.</li>
+              <li><strong>Digital Twin Simulation:</strong> Real-time reactor modeling enables operators to simulate
+                "what-if" scenarios (station blackout, coolant loss) without real-world risk.</li>
+              <li><strong>Automated SCRAM:</strong> AI-triggered emergency shutdown capability with independent
+                validation layers ensures response within milliseconds of critical condition detection.</li>
+            </ul>
+          </div>
+
+          <div class="about-section">
+            <h3>🧠 Advanced Features</h3>
+            <div class="tech-features-grid">
+              <div class="tech-feature"><span class="tf-icon">📊</span><span>AI Risk Scoring (0–100%)</span></div>
+              <div class="tech-feature"><span class="tf-icon">⚡</span><span>System Stability Meter</span></div>
+              <div class="tech-feature"><span class="tf-icon">🏗️</span><span>Digital Twin Simulation</span></div>
+              <div class="tech-feature"><span class="tf-icon">☁️</span><span>Cloud-Ready Backend</span></div>
+              <div class="tech-feature"><span class="tf-icon">🔒</span><span>Role-Based Access Control</span></div>
+              <div class="tech-feature"><span class="tf-icon">🛡️</span><span>SCADA Intrusion Detection</span></div>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h3>🛠️ Technology Stack</h3>
+            <div class="tech-stack-grid">
+              <div class="tech-badge">HTML5</div>
+              <div class="tech-badge">CSS3</div>
+              <div class="tech-badge">JavaScript</div>
+              <div class="tech-badge">Chart.js</div>
+              <div class="tech-badge">Firebase</div>
+              <div class="tech-badge">SVG Animations</div>
+            </div>
+          </div>
+
+          
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════ MODALS ═══════════ -->
+  <div id="radiation-alert-modal" class="modal hidden">
+    <div class="modal-content modal-danger">
+      <div class="modal-icon">☢️</div>
+      <h3>RADIATION ALERT</h3>
+      <p id="radiation-alert-text">Radiation levels have exceeded safe limits!</p>
+      <button class="modal-btn"
+        onclick="document.getElementById('radiation-alert-modal').classList.add('hidden')">ACKNOWLEDGE</button>
+    </div>
+  </div>
+
+  <div id="intrusion-alert-modal" class="modal hidden">
+    <div class="modal-content modal-danger">
+      <div class="modal-icon">🚨</div>
+      <h3>SECURITY BREACH DETECTED</h3>
+      <p id="intrusion-alert-text">Unauthorized SCADA access attempt identified. System locked.</p>
+      <button class="modal-btn"
+        onclick="document.getElementById('intrusion-alert-modal').classList.add('hidden')">ACKNOWLEDGE &
+        LOCKDOWN</button>
+    </div>
+  </div>
+
+  <div id="scram-confirm-modal" class="modal hidden">
+    <div class="modal-content modal-warning">
+      <div class="modal-icon">⚠️</div>
+      <h3>CONFIRM EMERGENCY SCRAM</h3>
+      <p>This will initiate emergency shutdown of the reactor. All control rods will be fully inserted and the system
+        will enter safe mode.</p>
+      <div class="modal-actions">
+        <button id="scram-confirm-yes" class="btn-danger">CONFIRM SCRAM</button>
+        <button id="scram-confirm-no" class="btn-secondary"
+          onclick="document.getElementById('scram-confirm-modal').classList.add('hidden')">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics-compat.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reactor.js"></script>
+  <script src="js/cooling.js"></script>
+  <script src="js/radiation.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/cybersecurity.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
